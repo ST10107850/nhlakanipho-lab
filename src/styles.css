@@ -1,0 +1,247 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* TanStack-inspired lagoon design system with system-aware light and dark modes. */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-teal: var(--teal);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+}
+
+:root {
+  --radius: 0.375rem;
+  --background: #edf7f1;
+  --foreground: #173a40;
+  --surface: rgb(255 255 255 / 72%);
+  --surface-elevated: rgb(255 255 255 / 90%);
+  --card: rgb(255 255 255 / 76%);
+  --card-foreground: #173a40;
+  --popover: #fbfff8;
+  --popover-foreground: #173a40;
+  --primary: #328f97;
+  --primary-foreground: #f7fffc;
+  --teal: #4fb8b2;
+  --secondary: #dcece5;
+  --secondary-foreground: #173a40;
+  --muted: #e3efe8;
+  --muted-foreground: #526f72;
+  --accent: #d8f0e9;
+  --accent-foreground: #173a40;
+
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 250);
+
+  --border: rgb(23 58 64 / 14%);
+  --input: rgb(23 58 64 / 20%);
+  --ring: #4fb8b2;
+
+  --chart-1: oklch(0.66 0.19 258);
+  --chart-2: oklch(0.82 0.14 195);
+  --chart-3: oklch(0.7 0.15 300);
+  --chart-4: oklch(0.8 0.15 90);
+  --chart-5: oklch(0.68 0.19 20);
+
+  --sidebar: oklch(0.15 0.022 262);
+  --sidebar-foreground: oklch(0.97 0.004 250);
+  --sidebar-primary: oklch(0.66 0.19 258);
+  --sidebar-primary-foreground: oklch(0.13 0.021 262);
+  --sidebar-accent: oklch(0.23 0.028 262);
+  --sidebar-accent-foreground: oklch(0.97 0.004 250);
+  --sidebar-border: oklch(0.3 0.028 258 / 55%);
+  --sidebar-ring: oklch(0.66 0.19 258);
+
+  --gradient-accent: linear-gradient(110deg, #328f97 0%, #4fb8b2 52%, #7ed3bf 100%);
+  --gradient-text: linear-gradient(
+    100deg,
+    #173a40 0%,
+    #328f97 52%,
+    #2f6a4a 100%
+  );
+  --shadow-glow: 0 18px 50px -18px rgb(50 143 151 / 42%);
+  --shadow-card: 0 22px 44px -24px rgb(30 90 72 / 28%), 0 1px 0 rgb(255 255 255 / 82%) inset;
+  --rule: color-mix(in oklab, var(--primary) 12%, transparent);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a1418;
+  --foreground: #d7ece8;
+  --surface: rgb(16 30 34 / 78%);
+  --surface-elevated: rgb(20 38 43 / 92%);
+  --card: rgb(15 27 31 / 88%);
+  --card-foreground: #d7ece8;
+  --popover: #0f1b1f;
+  --popover-foreground: #d7ece8;
+  --primary: #60d7cf;
+  --primary-foreground: #082023;
+  --teal: #8de5db;
+  --secondary: #16282d;
+  --secondary-foreground: #d7ece8;
+  --muted: #14252a;
+  --muted-foreground: #afcdc8;
+  --accent: #183039;
+  --accent-foreground: #e8faf6;
+  --border: rgb(141 229 219 / 18%);
+  --input: rgb(141 229 219 / 24%);
+  --ring: #60d7cf;
+  --gradient-accent: linear-gradient(110deg, #328f97 0%, #60d7cf 55%, #8de5db 100%);
+  --gradient-text: linear-gradient(100deg, #f0fffb 0%, #8de5db 55%, #6ec89a 100%);
+  --shadow-glow: 0 18px 55px -18px rgb(96 215 207 / 34%);
+  --shadow-card: 0 24px 60px -30px rgb(0 8 10 / 92%), 0 1px 0 rgb(194 247 238 / 12%) inset;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(1100px 620px at -8% -10%, color-mix(in oklab, var(--teal) 30%, transparent), transparent 58%),
+      radial-gradient(1050px 620px at 112% -12%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 62%),
+      linear-gradient(180deg, color-mix(in oklab, var(--background) 90%, white) 0%, var(--background) 100%);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(circle at 50% 25%, black, transparent 76%);
+    opacity: 0.3;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-accent {
+  background-image: var(--gradient-accent);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle dot grid texture for hero / section backgrounds */
+@utility grid-texture {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--primary) 22%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, black, transparent 75%);
+}
+
+@utility glass-panel {
+  background: color-mix(in oklab, var(--surface-elevated) 84%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--color-border);
+}
+
+@utility glow-border {
+  position: relative;
+  background-image: linear-gradient(165deg, color-mix(in oklab, var(--surface-elevated) 92%, white 8%), var(--surface));
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@utility section-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
